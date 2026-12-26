@@ -14,7 +14,7 @@
       <p>2000年代後半の個人ホームページをイメージしたレトロWebサイトです。</p>
     </section>
     <marquee class="flash" behavior="alternate" scrollamount="6">
-      ★ 更新情報 ★ 「プロフィール」「日記」「リンク集」ページを公開しました ★
+      ★ 更新情報 ★ RetroFeed と GitHub_Translator の紹介を追加しました ★
     </marquee>
     <div class="layout">
       <aside>
@@ -22,40 +22,43 @@
           <h2>MENU</h2>
           <ul class="menu">
             <li><a class="current" href="index.html">トップ</a></li>
+            <li><a href="#projects">プロジェクト</a></li>
             <li><a href="profile.html">プロフィール</a></li>
             <li><a href="diary.html">日記</a></li>
             <li><a href="links.html">リンク集</a></li>
           </ul>
         </section>
         <section class="panel">
-          <h2>カウンター</h2>
-          <p class="counter">0002458</p>
-          <p>あなたは <span class="blink">キリ番</span> を狙っています。</p>
-          <span class="stamp">最終更新: 2026-10-04</span>
+          <h2>サイト更新</h2>
+          <p>プロジェクト情報は GitHub から取得しています。</p>
+          <span class="stamp">最終確認: <time id="site-updated">読み込み中...</time></span>
         </section>
       </aside>
       <main class="panel main">
         <h2>おしらせ</h2>
-        <p>
-          ページデザインを全面リニューアルし、MS Pゴシック系フォントを使った
-          当時風レイアウトにしました。
-        </p>
-        <table class="news">
-          <tbody>
-            <tr>
-              <th>2026-10-04</th>
-              <td>トップページを改装。メニューを増設。</td>
-            </tr>
-            <tr>
-              <th>2026-10-04</th>
-              <td>プロフィール・日記・リンク集ページを追加。</td>
-            </tr>
-            <tr>
-              <th>2026-09-30</th>
-              <td>サイト公開開始。</td>
-            </tr>
-          </tbody>
-        </table>
+        <p>最近作っているプロジェクトをまとめました。リポジトリの更新情報は GitHub から自動で表示します。</p>
+        <section id="projects" class="projects" aria-label="プロジェクト">
+          <article class="project-card">
+            <h3>RetroFeed</h3>
+            <p>FxTwitter API を使って公開ポストを読む、ログイン不要の Android 向けビューアーです。Android 2.x 向けのレガシービューアーと、現行 Android 向けランチャーを開発しています。</p>
+            <p class="project-meta">最終更新: <time id="retrofeed-updated">読み込み中...</time></p>
+            <p class="project-meta">最新リリース: <time id="retrofeed-release">読み込み中...</time></p>
+            <div class="buttons">
+              <a class="btn" href="https://github.com/kagithu/RetroFeed">リポジトリ</a>
+              <a class="btn" id="retrofeed-release-link" href="https://github.com/kagithu/RetroFeed/releases">リリース</a>
+            </div>
+          </article>
+          <article class="project-card">
+            <h3>GitHub_Translator</h3>
+            <p>GitHub のホーム画面やリポジトリ画面を英語・日本語で読めるようにする Chrome 拡張機能です。セットアップ方法や配布ファイルはリポジトリをご確認ください。</p>
+            <p class="project-meta">最終更新: <time id="translator-updated">読み込み中...</time></p>
+            <p class="project-meta">最新リリース: <time id="translator-release">読み込み中...</time></p>
+            <div class="buttons">
+              <a class="btn" href="https://github.com/kagithu/GitHub_Translator">リポジトリ</a>
+              <a class="btn" id="translator-release-link" href="https://github.com/kagithu/GitHub_Translator/releases">リリース</a>
+            </div>
+          </article>
+        </section>
         <div class="buttons">
           <a class="btn" href="profile.html">プロフィールへ</a>
           <a class="btn" href="diary.html">日記を読む</a>
@@ -67,5 +70,46 @@
       <strong>Thanks for visiting!</strong> ブラウザは最新版推奨ですが気分は2000年代後半です。
     </footer>
   </div>
+  <script>
+    const projects = [
+      { repo: "RetroFeed", updatedId: "retrofeed-updated", releaseId: "retrofeed-release", releaseLinkId: "retrofeed-release-link" },
+      { repo: "GitHub_Translator", updatedId: "translator-updated", releaseId: "translator-release", releaseLinkId: "translator-release-link" }
+    ];
+    const dateFormat = new Intl.DateTimeFormat("ja-JP", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      timeZone: "Asia/Tokyo"
+    });
+    const formatDate = (value) => dateFormat.format(new Date(value));
+
+    Promise.all(projects.map(async (project) => {
+      const baseUrl = `https://api.github.com/repos/kagithu/${project.repo}`;
+      const [repoResponse, releaseResponse] = await Promise.all([
+        fetch(baseUrl),
+        fetch(`${baseUrl}/releases/latest`)
+      ]);
+      if (!repoResponse.ok) throw new Error(`Failed to load ${project.repo} repository data`);
+      const repository = await repoResponse.json();
+      document.getElementById(project.updatedId).textContent = formatDate(repository.pushed_at);
+      if (releaseResponse.ok) {
+        const release = await releaseResponse.json();
+        document.getElementById(project.releaseId).textContent = formatDate(release.published_at);
+        document.getElementById(project.releaseLinkId).href = release.html_url;
+      } else if (releaseResponse.status === 404) {
+        document.getElementById(project.releaseId).textContent = "リリースなし";
+      } else {
+        throw new Error(`Failed to load ${project.repo} release data`);
+      }
+    })).then(() => {
+      document.getElementById("site-updated").textContent = formatDate(new Date());
+    }).catch((error) => {
+      console.error(error);
+      document.querySelectorAll(".project-meta time").forEach((time) => {
+        if (time.textContent === "読み込み中...") time.textContent = "取得できませんでした";
+      });
+      document.getElementById("site-updated").textContent = "取得できませんでした";
+    });
+  </script>
 </body>
 </html>

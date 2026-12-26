@@ -121,13 +121,6 @@ a:hover {
   color: #5a3900;
 }
 
-.counter {
-  font-family: "Courier New", Courier, monospace;
-  letter-spacing: 0.12em;
-  font-weight: bold;
-  color: #0c4f00;
-}
-
 .stamp {
   display: inline-block;
   margin-top: 8px;
@@ -157,6 +150,32 @@ a:hover {
 .news th {
   width: 110px;
   background: #ebf3ff;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 10px;
+}
+
+.project-card {
+  min-width: 0;
+  border: 1px dashed #7b9fd8;
+  background: #f5f9ff;
+  padding: 10px;
+}
+
+.project-card h3 {
+  margin: 0 0 6px;
+  color: #1f3f82;
+}
+
+.project-card p {
+  overflow-wrap: anywhere;
+}
+
+.project-meta {
+  font-size: 0.85rem;
 }
 
 .footer {
