@@ -1,115 +1,147 @@
 <!doctype html>
 <html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>kagithu.github.io | ホーム</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="page">
-    <header class="topbar">Windows XP時代っぽい個人サイトへようこそ！</header>
-    <section class="site-title">
-      <h1>kagithu.github.io</h1>
-      <p>2000年代後半の個人ホームページをイメージしたレトロWebサイトです。</p>
-    </section>
-    <marquee class="flash" behavior="alternate" scrollamount="6">
-      ★ 更新情報 ★ RetroFeed と GitHub_Translator の紹介を追加しました ★
-    </marquee>
-    <div class="layout">
-      <aside>
-        <section class="panel">
-          <h2>MENU</h2>
-          <ul class="menu">
-            <li><a class="current" href="index.html">トップ</a></li>
-            <li><a href="#projects">プロジェクト</a></li>
-            <li><a href="profile.html">プロフィール</a></li>
-            <li><a href="diary.html">日記</a></li>
-            <li><a href="links.html">リンク集</a></li>
-          </ul>
-        </section>
-        <section class="panel">
-          <h2>サイト更新</h2>
-          <p>プロジェクト情報は GitHub から取得しています。</p>
-          <span class="stamp">最終確認: <time id="site-updated">読み込み中...</time></span>
-        </section>
-      </aside>
-      <main class="panel main">
-        <h2>おしらせ</h2>
-        <p>最近作っているプロジェクトをまとめました。リポジトリの更新情報は GitHub から自動で表示します。</p>
-        <section id="projects" class="projects" aria-label="プロジェクト">
-          <article class="project-card">
-            <h3>RetroFeed</h3>
-            <p>FxTwitter API を使って公開ポストを読む、ログイン不要の Android 向けビューアーです。Android 2.x 向けのレガシービューアーと、現行 Android 向けランチャーを開発しています。</p>
-            <p class="project-meta">最終更新: <time id="retrofeed-updated">読み込み中...</time></p>
-            <p class="project-meta">最新リリース: <time id="retrofeed-release">読み込み中...</time></p>
-            <div class="buttons">
-              <a class="btn" href="https://github.com/kagithu/RetroFeed">リポジトリ</a>
-              <a class="btn" id="retrofeed-release-link" href="https://github.com/kagithu/RetroFeed/releases">リリース</a>
-            </div>
-          </article>
-          <article class="project-card">
-            <h3>GitHub_Translator</h3>
-            <p>GitHub のホーム画面やリポジトリ画面を英語・日本語で読めるようにする Chrome 拡張機能です。セットアップ方法や配布ファイルはリポジトリをご確認ください。</p>
-            <p class="project-meta">最終更新: <time id="translator-updated">読み込み中...</time></p>
-            <p class="project-meta">最新リリース: <time id="translator-release">読み込み中...</time></p>
-            <div class="buttons">
-              <a class="btn" href="https://github.com/kagithu/GitHub_Translator">リポジトリ</a>
-              <a class="btn" id="translator-release-link" href="https://github.com/kagithu/GitHub_Translator/releases">リリース</a>
-            </div>
-          </article>
-        </section>
-        <div class="buttons">
-          <a class="btn" href="profile.html">プロフィールへ</a>
-          <a class="btn" href="diary.html">日記を読む</a>
-          <a class="btn" href="links.html">リンク集</a>
-        </div>
-      </main>
-    </div>
-    <footer class="footer">
-      <strong>Thanks for visiting!</strong> ブラウザは最新版推奨ですが気分は2000年代後半です。
-    </footer>
-  </div>
-  <script>
-    const projects = [
-      { repo: "RetroFeed", updatedId: "retrofeed-updated", releaseId: "retrofeed-release", releaseLinkId: "retrofeed-release-link" },
-      { repo: "GitHub_Translator", updatedId: "translator-updated", releaseId: "translator-release", releaseLinkId: "translator-release-link" }
-    ];
-    const dateFormat = new Intl.DateTimeFormat("ja-JP", {
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      timeZone: "Asia/Tokyo"
-    });
-    const formatDate = (value) => dateFormat.format(new Date(value));
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101712">
+    <meta name="description" content="kagithuの個人サイト。作ったもの、日々のメモ、レトロWebの記録。">
+    <title>kagithu | Personal Archive</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="kagithu ホーム">
+        <span class="wordmark-icon" aria-hidden="true">K</span>
+        <span>KAGITHU<br><b>PERSONAL ARCHIVE</b></span>
+      </a>
+      <nav aria-label="メインナビゲーション">
+        <a href="profile.html">PROFILE</a>
+        <a href="projects.html">PROJECTS</a>
+        <a href="gallery.html">GALLERY</a>
+        <a href="diary.html">DIARY</a>
+        <a href="links.html">LINKS</a>
+        <a class="header-link" href="legacy-android/">Legacy Android <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
 
-    Promise.all(projects.map(async (project) => {
-      const baseUrl = `https://api.github.com/repos/kagithu/${project.repo}`;
-      const [repoResponse, releaseResponse] = await Promise.all([
-        fetch(baseUrl),
-        fetch(`${baseUrl}/releases/latest`)
-      ]);
-      if (!repoResponse.ok) throw new Error(`Failed to load ${project.repo} repository data`);
-      const repository = await repoResponse.json();
-      document.getElementById(project.updatedId).textContent = formatDate(repository.pushed_at);
-      if (releaseResponse.ok) {
-        const release = await releaseResponse.json();
-        document.getElementById(project.releaseId).textContent = formatDate(release.published_at);
-        document.getElementById(project.releaseLinkId).href = release.html_url;
-      } else if (releaseResponse.status === 404) {
-        document.getElementById(project.releaseId).textContent = "リリースなし";
-      } else {
-        throw new Error(`Failed to load ${project.repo} release data`);
-      }
-    })).then(() => {
-      document.getElementById("site-updated").textContent = formatDate(new Date());
-    }).catch((error) => {
-      console.error(error);
-      document.querySelectorAll(".project-meta time").forEach((time) => {
-        if (time.textContent === "読み込み中...") time.textContent = "取得できませんでした";
+    <main>
+      <section class="personal-hero">
+        <div class="personal-hero-main">
+          <p class="eyebrow"><span class="status-dot"></span> A PERSONAL SITE / UPDATED <time id="site-updated">LOADING...</time></p>
+          <h1>作ることと、<br><span>懐かしさ</span>の記録。</h1>
+          <p class="personal-lead">
+            Webの小さな実験、アプリづくり、日々のメモ。
+            kagithuの活動を、少しレトロな個人サイトにまとめています。
+          </p>
+          <div class="personal-actions">
+            <a class="button" href="projects.html">プロジェクトを見る <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="profile.html">プロフィール <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <aside class="hero-index-card" aria-label="サイト案内">
+          <span class="hero-card-kicker">WELCOME TO MY CORNER</span>
+          <div class="hero-card-glyph" aria-hidden="true">K<span>_</span></div>
+          <p>好きなものを、<br>好きなペースで形に。</p>
+          <span class="hero-card-foot">NO. 001 / PERSONAL WEB</span>
+        </aside>
+        <span class="personal-hero-index" aria-hidden="true">HOME / 001</span>
+      </section>
+
+      <section class="personal-section" id="featured">
+        <div class="section-kicker"><span>01</span> CURRENT PROJECTS</div>
+        <div class="personal-section-heading">
+          <h2>最近つくっているもの。</h2>
+          <a class="text-link" href="projects.html">プロジェクト一覧 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="personal-card-grid">
+          <article class="personal-card featured-card">
+            <div class="card-topline"><span class="status-dot"></span> LEGACY ANDROID REVIVAL</div>
+            <h3>初期Androidを、<br>もう一度。</h3>
+            <p>古い端末で動くアプリのロマンを楽しむプロジェクト。最初の参加アプリはRetroFeed。</p>
+            <p class="card-meta">RetroFeed 更新 <time id="retrofeed-updated">取得中...</time> · 最新リリース <time id="retrofeed-release">取得中...</time></p>
+            <div class="card-actions">
+              <a class="text-link" href="legacy-android/">プロジェクトサイト <span aria-hidden="true">↗</span></a>
+              <a class="text-link" href="legacy-android/retrofeed.html">RetroFeed紹介 <span aria-hidden="true">↗</span></a>
+              <a class="text-link" id="retrofeed-release-link" href="https://github.com/kagithu/RetroFeed/releases" target="_blank" rel="noopener noreferrer">リリース <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="personal-card">
+            <div class="card-topline">BROWSER EXTENSION</div>
+            <h3>GitHub_Translator</h3>
+            <p>GitHubのホーム画面やリポジトリ画面を英語・日本語で読めるようにするChrome拡張機能。</p>
+            <p class="card-meta">最終更新 <time id="translator-updated">取得中...</time> · 最新リリース <time id="translator-release">取得中...</time></p>
+            <div class="card-actions">
+              <a class="text-link" href="https://github.com/kagithu/GitHub_Translator" target="_blank" rel="noopener noreferrer">GitHubで見る <span aria-hidden="true">↗</span></a>
+              <a class="text-link" id="translator-release-link" href="https://github.com/kagithu/GitHub_Translator/releases" target="_blank" rel="noopener noreferrer">リリース <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="personal-section personal-bottom-grid">
+        <article class="small-feature">
+          <div class="section-kicker"><span>02</span> SCREEN ARCHIVE</div>
+          <h2>動作画面を<br>眺めてみる。</h2>
+          <p>RetroFeedの画面キャプチャをまとめました。</p>
+          <a class="text-link" href="gallery.html">ギャラリーへ <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="small-feature">
+          <div class="section-kicker"><span>03</span> RECENT NOTES</div>
+          <h2>日々のメモ。</h2>
+          <p>サイトづくりやプロジェクトの更新記録。</p>
+          <a class="text-link" href="diary.html">日記を読む <span aria-hidden="true">↗</span></a>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-mark" href="index.html">
+        <span class="wordmark-icon" aria-hidden="true">K</span>
+        <span>KAGITHU<br><b>PERSONAL ARCHIVE</b></span>
+      </a>
+      <p>Made slowly, with nostalgia.</p>
+      <span class="copyright">© KAGITHU / PERSONAL SITE</span>
+    </footer>
+
+    <script>
+      const projects = [
+        { repo: "RetroFeed", updatedId: "retrofeed-updated", releaseId: "retrofeed-release", releaseLinkId: "retrofeed-release-link" },
+        { repo: "GitHub_Translator", updatedId: "translator-updated", releaseId: "translator-release", releaseLinkId: "translator-release-link" }
+      ];
+      const dateFormat = new Intl.DateTimeFormat("ja-JP", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        timeZone: "Asia/Tokyo"
       });
-      document.getElementById("site-updated").textContent = "取得できませんでした";
-    });
-  </script>
-</body>
+
+      Promise.all(projects.map(async (project) => {
+        const baseUrl = `https://api.github.com/repos/kagithu/${project.repo}`;
+        const [repoResponse, releaseResponse] = await Promise.all([
+          fetch(baseUrl),
+          fetch(`${baseUrl}/releases/latest`)
+        ]);
+        if (!repoResponse.ok) throw new Error(`Failed to load ${project.repo} repository data`);
+        const repository = await repoResponse.json();
+        document.getElementById(project.updatedId).textContent = dateFormat.format(new Date(repository.pushed_at));
+        if (releaseResponse.ok) {
+          const release = await releaseResponse.json();
+          document.getElementById(project.releaseId).textContent = dateFormat.format(new Date(release.published_at));
+          document.getElementById(project.releaseLinkId).href = release.html_url;
+        } else if (releaseResponse.status === 404) {
+          document.getElementById(project.releaseId).textContent = "リリースなし";
+        } else {
+          throw new Error(`Failed to load ${project.repo} release data`);
+        }
+      })).then(() => {
+        document.getElementById("site-updated").textContent = dateFormat.format(new Date());
+      }).catch((error) => {
+        console.error(error);
+        document.getElementById("site-updated").textContent = "OFFLINE";
+        document.querySelectorAll(".card-meta time").forEach((time) => {
+          if (time.textContent === "取得中...") time.textContent = "取得できません";
+        });
+      });
+    </script>
+  </body>
 </html>

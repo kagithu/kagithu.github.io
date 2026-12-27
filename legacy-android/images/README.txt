@@ -1,4 +1,4 @@
-Place your RetroFeed device screenshots in this folder:
+Place RetroFeed app screenshots in this folder:
 
 retrofeed-home.png
 retrofeed-discover.png

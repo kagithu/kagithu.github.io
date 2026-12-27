@@ -1,50 +1,64 @@
 <!doctype html>
 <html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>kagithu.github.io | リンク集</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="page">
-    <header class="topbar">LINK PAGE</header>
-    <section class="site-title">
-      <h1>リンク集</h1>
-      <p>お気に入りのリンクやサイト内導線をまとめています。</p>
-    </section>
-    <div class="layout">
-      <aside>
-        <section class="panel">
-          <h2>MENU</h2>
-          <ul class="menu">
-            <li><a href="index.html">トップ</a></li>
-            <li><a href="profile.html">プロフィール</a></li>
-            <li><a href="diary.html">日記</a></li>
-            <li><a class="current" href="links.html">リンク集</a></li>
-          </ul>
-        </section>
-      </aside>
-      <main class="panel main">
-        <h2>サイト内リンク</h2>
-        <ul>
-          <li><a href="index.html">トップページ</a></li>
-          <li><a href="profile.html">プロフィールページ</a></li>
-          <li><a href="diary.html">日記ページ</a></li>
-        </ul>
-        <h2>ウェブ制作メモ</h2>
-        <p>
-          レトロなサイトらしさとして、太いボーダー、グラデーション、点滅テキスト、
-          メニュー枠、訪問カウンター風表示を取り入れています。
-        </p>
-        <div class="buttons">
-          <a class="btn" href="index.html">ホーム</a>
-          <a class="btn" href="profile.html">PROFILE</a>
-          <a class="btn" href="diary.html">DIARY</a>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101712">
+    <meta name="description" content="kagithuの個人サイト内ページとプロジェクトへのリンク集。">
+    <title>リンク集 | kagithu</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="kagithu ホーム">
+        <span class="wordmark-icon" aria-hidden="true">K</span>
+        <span>KAGITHU<br><b>PERSONAL ARCHIVE</b></span>
+      </a>
+      <nav aria-label="メインナビゲーション">
+        <a href="profile.html">PROFILE</a>
+        <a href="projects.html">PROJECTS</a>
+        <a href="gallery.html">GALLERY</a>
+        <a href="diary.html">DIARY</a>
+        <a href="links.html" aria-current="page">LINKS</a>
+        <a class="header-link" href="legacy-android/">Legacy Android <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <p class="eyebrow"><span class="status-dot"></span> INDEX / USEFUL PLACES</p>
+        <h1>リンク集。</h1>
+        <p>このサイトのページと、公開しているプロジェクトへの入口です。</p>
+      </section>
+      <section class="personal-section">
+        <div class="section-kicker"><span>01</span> THIS SITE</div>
+        <div class="directory-grid">
+          <a class="directory-card" href="index.html"><span>HOME / 001</span><b>ホーム</b><small>サイトの入口とおすすめページ</small></a>
+          <a class="directory-card" href="profile.html"><span>PROFILE / 002</span><b>プロフィール</b><small>好きなことと活動について</small></a>
+          <a class="directory-card" href="projects.html"><span>PROJECTS / 003</span><b>プロジェクト</b><small>公開中の作品をまとめて紹介</small></a>
+          <a class="directory-card" href="gallery.html"><span>GALLERY / 004</span><b>ギャラリー</b><small>RetroFeedの画面キャプチャ</small></a>
+          <a class="directory-card" href="diary.html"><span>DIARY / 005</span><b>日記</b><small>サイトや作品の更新ログ</small></a>
         </div>
-      </main>
-    </div>
-    <footer class="footer">相互リンク募集中（準備中）</footer>
-  </div>
-</body>
+      </section>
+      <section class="personal-section links-projects">
+        <div class="section-kicker"><span>02</span> OUTSIDE LINKS</div>
+        <div class="external-link-list">
+          <a href="legacy-android/" class="external-link-row"><span>LEGACY ANDROID REVIVAL PROJECT</span><b>初期Android復活プロジェクトサイト ↗</b></a>
+          <a href="legacy-android/retrofeed.html" class="external-link-row"><span>RETROFEED / APP PAGE</span><b>RetroFeedの紹介と機能 ↗</b></a>
+          <a href="https://github.com/kagithu/RetroFeed" target="_blank" rel="noopener noreferrer" class="external-link-row"><span>GITHUB / SOURCE</span><b>kagithu / RetroFeed ↗</b></a>
+          <a href="https://github.com/kagithu/GitHub_Translator" target="_blank" rel="noopener noreferrer" class="external-link-row"><span>GITHUB / SOURCE</span><b>kagithu / GitHub_Translator ↗</b></a>
+          <a href="https://github.com/kagithu" target="_blank" rel="noopener noreferrer" class="external-link-row"><span>GITHUB / PROFILE</span><b>kagithu ↗</b></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-mark" href="index.html">
+        <span class="wordmark-icon" aria-hidden="true">K</span>
+        <span>KAGITHU<br><b>PERSONAL ARCHIVE</b></span>
+      </a>
+      <p>Made slowly, with nostalgia.</p>
+      <span class="copyright">© KAGITHU / PERSONAL SITE</span>
+    </footer>
+  </body>
 </html>

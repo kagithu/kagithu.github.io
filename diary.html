@@ -1,52 +1,66 @@
 <!doctype html>
 <html lang="ja">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>kagithu.github.io | 日記</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div class="page">
-    <header class="topbar">DIARY PAGE</header>
-    <section class="site-title">
-      <h1>日記</h1>
-      <p>更新ログや日々のメモを載せるページです。</p>
-    </section>
-    <div class="layout">
-      <aside>
-        <section class="panel">
-          <h2>MENU</h2>
-          <ul class="menu">
-            <li><a href="index.html">トップ</a></li>
-            <li><a href="profile.html">プロフィール</a></li>
-            <li><a class="current" href="diary.html">日記</a></li>
-            <li><a href="links.html">リンク集</a></li>
-          </ul>
-        </section>
-      </aside>
-      <main class="panel main">
-        <h2>最近のメモ</h2>
-        <table class="news">
-          <tbody>
-            <tr>
-              <th>10/04</th>
-              <td>サイトを2000年代後半風デザインに改装しました。</td>
-            </tr>
-            <tr>
-              <th>10/03</th>
-              <td>配色とフォントを見直し、MS Pゴシック系へ寄せました。</td>
-            </tr>
-            <tr>
-              <th>10/02</th>
-              <td>リンクボタンやカウンターなど当時風の要素を検討。</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="blink">次回更新予定: ギャラリーページ準備中！</p>
-      </main>
-    </div>
-    <footer class="footer">昔の個人サイトっぽさを大切にしています。</footer>
-  </div>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101712">
+    <meta name="description" content="kagithuのサイト更新やプロジェクトのメモ。">
+    <title>日記 | kagithu</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="index.html" aria-label="kagithu ホーム">
+        <span class="wordmark-icon" aria-hidden="true">K</span>
+        <span>KAGITHU<br><b>PERSONAL ARCHIVE</b></span>
+      </a>
+      <nav aria-label="メインナビゲーション">
+        <a href="profile.html">PROFILE</a>
+        <a href="projects.html">PROJECTS</a>
+        <a href="gallery.html">GALLERY</a>
+        <a href="diary.html" aria-current="page">DIARY</a>
+        <a href="links.html">LINKS</a>
+        <a class="header-link" href="legacy-android/">Legacy Android <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <p class="eyebrow"><span class="status-dot"></span> NOTES / SITE LOG</p>
+        <h1>日々のメモ。</h1>
+        <p>サイトづくりや更新の記録を置いておく、小さなログです。</p>
+      </section>
+      <section class="personal-section">
+        <div class="section-kicker"><span>01</span> UPDATE LOG</div>
+        <div class="timeline">
+          <article class="timeline-entry">
+            <time>10/04</time>
+            <div><h2>レトロWebのホームページに改装</h2><p>2000年代後半の個人ホームページをイメージしたデザインにしました。</p></div>
+          </article>
+          <article class="timeline-entry">
+            <time>10/03</time>
+            <div><h2>配色とフォントを調整</h2><p>MS Pゴシック系のフォントと、当時風の配色を見直しました。</p></div>
+          </article>
+          <article class="timeline-entry">
+            <time>10/02</time>
+            <div><h2>サイトのアイデアをメモ</h2><p>リンクボタンやカウンターなど、懐かしいWebの要素を検討しました。</p></div>
+          </article>
+        </div>
+        <div class="diary-callout">
+          <div class="section-kicker"><span>↗</span> KEEP EXPLORING</div>
+          <p>最近の作品と更新情報は、プロジェクト一覧にまとめています。</p>
+          <a class="text-link" href="projects.html">プロジェクト一覧へ <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-mark" href="index.html">
+        <span class="wordmark-icon" aria-hidden="true">K</span>
+        <span>KAGITHU<br><b>PERSONAL ARCHIVE</b></span>
+      </a>
+      <p>Made slowly, with nostalgia.</p>
+      <span class="copyright">© KAGITHU / PERSONAL SITE</span>
+    </footer>
+  </body>
 </html>
